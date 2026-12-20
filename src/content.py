@@ -21,7 +21,9 @@ SITE = {
     "biz_no": "113-86-93643",
     "privacy_officer": "장남덕",
     "blog": "https://blog.naver.com/ii211",
-    "kakao": "#",  # TODO: 카카오톡 채널 주소
+    # 문자상담: 모바일 하단 버튼·견적 섹션에서 SMS 앱으로 연결
+    "sms": "010-9451-7464",
+    "sms_note": "문자 보내 놓으시고 편하게 기다리세요~",
     # 기존 PHP 사이트(로그인·파트너·견적접수·공지)는 이 주소로 계속 운영
     "old_site": "https://old.master1.kr",
     "branches": [

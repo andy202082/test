@@ -193,13 +193,13 @@ def footer():
     </div>
     <div class="ft-bottom">
       <span>© 2026 건물관리 달인명인 · {e(SITE['company'])}. All rights reserved.</span>
-      <span class="ft-links"><a href="{SITE['old_site']}/notice.php" rel="noopener">공지사항</a><a href="{SITE['old_site']}/partners.php" rel="noopener">파트너 등록</a><a href="{SITE['old_site']}/privacy.php" rel="noopener">개인정보 처리방침</a><a href="{SITE['blog']}" rel="noopener">블로그</a><a href="index.html?intro=1">인트로 다시 보기</a></span>
+      <span class="ft-links"><a href="{SITE['old_site']}/notice.php" rel="noopener">공지사항</a><a href="{SITE['old_site']}/partners.php" rel="noopener">파트너 등록</a><a href="{SITE['old_site']}/privacy.php" rel="noopener">개인정보 처리방침</a><a href="{SITE['blog']}" rel="noopener">블로그</a></span>
     </div>
   </div>
 </footer>
 <nav class="mcta" aria-label="빠른 상담">
   <a class="m1" href="tel:{SITE['tel']}">전화</a>
-  <a class="m2" href="{SITE['kakao']}">카톡상담</a>
+  <a class="m2" href="sms:{SITE['sms'].replace('-','')}" aria-label="문자상담 {SITE['sms']}">문자상담</a>
   <a class="m3" href="index.html#quote">무료 견적</a>
 </nav>
 <script src="assets/js/main.js" defer></script>
@@ -854,9 +854,11 @@ INTRO_SVCS = [  # (이름, 설명, 링크, 아이콘 path, 강조)
      '<path d="M4 29h24M6 29V7l14-4v26m0-15h7v15M10 10h2m3 0h2m-7 6h2m3 0h2m-7 6h2m3 0h2M24 20h1"/>', True),
 ]
 INTRO_HEAD = ('<link rel="stylesheet" href="assets/css/intro.css">\n'
-              # 그리기 전에 판단: 생략 기록이 있거나 #견적 같은 해시 링크로 들어오면 인트로를 그리지 않음
+              # 생략 기록이 있거나 #견적 같은 해시 링크로 들어오면 인트로를 그리지 않음
               "<script>try{var q=location.search,h=location.hash;if(!/[?&](intro|resetIntro)=1/.test(q)&&"
               "(localStorage.getItem('master1.intro.skip.v1')==='1'||(h&&h!=='#m1i')))document.documentElement.classList.add('m1i-off')}catch(e){}</script>\n")
+# 당분간 인트로 끔 → 첫 화면은 메인 페이지. 다시 켤 때 True 로 바꾸고 빌드
+INTRO_ON = False
 
 
 def intro_gate():
@@ -904,8 +906,9 @@ def page_index():
 
     body = head("건물관리 달인명인 | 소방점검 + 소방공사 + 화재·누수보험 한번에",
                 "비상방송, 소방점검, 종합건물관리부터 보험까지. 전문가 배치로 가격 비교와 견적 신청을 한 곳에서 투명하고 편리하게 해결하는 건물관리 달인명인.")
-    body = body.replace("</head>", INTRO_HEAD + "</head>", 1)
-    body += intro_gate()
+    if INTRO_ON:
+        body = body.replace("</head>", INTRO_HEAD + "</head>", 1)
+        body += intro_gate()
     body += header()
     body += f"""
 <!-- 1. 방화문 인트로: 스크롤하면 문이 열립니다 -->
@@ -974,6 +977,7 @@ def page_index():
       <div class="q-foot">
         <div class="q-team"><span class="av-stack">{qfaces}</span><p><b>검증된 달인 {len(EXPERTS)}인</b>이 직접 연락드립니다</p></div>
         <a class="q-call" href="tel:{SITE['tel']}"><small>급하시면 바로 전화</small><b>1555-<em>5048</em></b><span class="q-mn">오! 공사판</span></a>
+        <a class="q-sms" href="sms:{SITE['sms'].replace('-','')}"><small>📩 문자상담</small><b>{SITE['sms']}</b><span>{SITE['sms_note']}</span></a>
       </div>
     </div></div>
     <form class="qf" id="quote-form" novalidate>
@@ -1062,7 +1066,8 @@ def page_index():
 </section>
 """
     body += band() + footer()
-    body = body.replace("</body>", '<script src="assets/js/intro.js" defer></script>\n</body>', 1)
+    if INTRO_ON:
+        body = body.replace("</body>", '<script src="assets/js/intro.js" defer></script>\n</body>', 1)
     return body
 
 
