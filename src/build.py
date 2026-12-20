@@ -844,7 +844,7 @@ INTRO_SVCS = [  # (이름, 설명, 링크, 아이콘 path, 강조)
      '<rect x="3" y="3" width="11" height="9" rx="2"/><rect x="18" y="20" width="11" height="9" rx="2"/><rect x="3" y="20" width="11" height="9" rx="2"/><path d="M8.5 12v8m0-4h15v4m-5-13h11m-7-4h7m-3 8h3"/>', False),
     ("승강기점검", "승강기 안전관리", "inspection.html#elevator",
      '<rect x="3" y="2" width="26" height="28" rx="2"/><path d="M16 12v18M8 30V12h16v18M10 8l3-3 3 3m1-3 3 3 3-3"/>', False),
-    ("전기점검", "전기설비 안전관리", "#quote",
+    ("전기점검", "전기설비 안전관리", "inspection.html#electric",
      '<path d="M18 2 5 18h10l-1 12 13-17H17Z"/>', False),
     ("저수조 청소", "수질 및 위생관리", "inspection.html#tank",
      '<path d="M16 3S6 14 6 20a10 10 0 0 0 20 0c0-6-10-17-10-17Z"/><path d="M11 21c0 3 2 5 5 5"/>', False),
@@ -877,7 +877,7 @@ def intro_gate():
 <div class="sh body">
 <section aria-labelledby="m1i-video"><div class="stop"><h2 id="m1i-video">시설관리 현장</h2><span>무음 자동 반복 재생</span></div><div class="videos">{vc}</div></section>
 <section aria-labelledby="m1i-svc"><div class="stop"><h2 id="m1i-svc">7대 전문 분야 &amp; 무인관리</h2><span>건물관리 통합 서비스</span></div><div class="svcs">{sv}</div></section>
-<div class="enter-wrap"><div class="enter-copy"><b>건물관리의 명인들이 모였습니다.</b><span>달인명인에서 전문 서비스를 만나보세요.</span></div><div class="actions"><label class="remember"><input type="checkbox" id="m1i-remember" checked> 다음 방문부터 인트로 생략</label><a href="#top" class="enter" data-enter>홈페이지 입장 <span aria-hidden="true">→</span></a></div></div>
+<div class="enter-wrap"><div class="enter-copy"><b>건물관리의 명인들이 모였습니다.</b><span>달인명인에서 전문 서비스를 만나보세요.</span></div><div class="actions"><label class="remember"><input type="checkbox" id="m1i-remember"> 다음 방문부터 인트로 생략</label><a href="#top" class="enter" data-enter>홈페이지 입장 <span aria-hidden="true">→</span></a></div></div>
 </div>
 <p class="foot">© 건물관리 달인명인 · master1.kr</p>
 </div>
