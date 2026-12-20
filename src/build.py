@@ -193,7 +193,7 @@ def footer():
     </div>
     <div class="ft-bottom">
       <span>© 2026 건물관리 달인명인 · {e(SITE['company'])}. All rights reserved.</span>
-      <span class="ft-links"><a href="{SITE['old_site']}/notice.php" rel="noopener">공지사항</a><a href="{SITE['old_site']}/partners.php" rel="noopener">파트너 등록</a><a href="{SITE['old_site']}/privacy.php" rel="noopener">개인정보 처리방침</a><a href="{SITE['blog']}" rel="noopener">블로그</a></span>
+      <span class="ft-links"><a href="{SITE['old_site']}/notice.php" rel="noopener">공지사항</a><a href="{SITE['old_site']}/partners.php" rel="noopener">파트너 등록</a><a href="{SITE['old_site']}/privacy.php" rel="noopener">개인정보 처리방침</a><a href="{SITE['blog']}" rel="noopener">블로그</a><a href="index.html?intro=1">인트로 다시 보기</a></span>
     </div>
   </div>
 </footer>
@@ -834,6 +834,56 @@ def page_experts():
     return body
 
 
+# 홈페이지 인트로 (첨부 master1_intro_1.html 이관) — 스타일 assets/css/intro.css, 동작 assets/js/intro.js
+INTRO_SVCS = [  # (이름, 설명, 링크, 아이콘 path, 강조)
+    ("소방시설점검", "소방안전 관리", "fire-inspection.html",
+     '<path d="M16 3c3 6 7 8 7 13 2-1 3-3 3-4 5 9 1 17-10 17S3 21 7 13c1 3 3 4 4 4-1-7 3-12 5-14Z"/><path d="M16 19c-5 4-5 9 0 10 5-1 5-6 0-10Z"/>', False),
+    ("기계설비성능점검", "기계설비 성능 관리", "inspection.html#mechanical",
+     '<circle cx="16" cy="16" r="7"/><path d="m13 3 6 0 1 4 4 2 4-1 3 5-3 3 0 4 3 3-3 5-4-1-4 2-1 3h-6l-1-3-4-2-4 1-3-5 3-3v-4l-3-3 3-5 4 1 4-2Z" transform="translate(1 -1) scale(.95)"/>', False),
+    ("정보통신설비점검", "통신시설 유지관리", "ict.html",
+     '<rect x="3" y="3" width="11" height="9" rx="2"/><rect x="18" y="20" width="11" height="9" rx="2"/><rect x="3" y="20" width="11" height="9" rx="2"/><path d="M8.5 12v8m0-4h15v4m-5-13h11m-7-4h7m-3 8h3"/>', False),
+    ("승강기점검", "승강기 안전관리", "inspection.html#elevator",
+     '<rect x="3" y="2" width="26" height="28" rx="2"/><path d="M16 12v18M8 30V12h16v18M10 8l3-3 3 3m1-3 3 3 3-3"/>', False),
+    ("전기점검", "전기설비 안전관리", "#quote",
+     '<path d="M18 2 5 18h10l-1 12 13-17H17Z"/>', False),
+    ("저수조 청소", "수질 및 위생관리", "inspection.html#tank",
+     '<path d="M16 3S6 14 6 20a10 10 0 0 0 20 0c0-6-10-17-10-17Z"/><path d="M11 21c0 3 2 5 5 5"/>', False),
+    ("소독 · 방역", "건물 환경 위생관리", "inspection.html#disinfection",
+     '<path d="M16 3 4 8v8c0 7 6 11 12 14 6-3 12-7 12-14V8Z"/><path d="m10 16 4 4 8-9"/>', False),
+    ("무인 건물관리사무소", "스마트 건물관리", "building.html#unmanned",
+     '<path d="M4 29h24M6 29V7l14-4v26m0-15h7v15M10 10h2m3 0h2m-7 6h2m3 0h2m-7 6h2m3 0h2M24 20h1"/>', True),
+]
+INTRO_HEAD = ('<link rel="stylesheet" href="assets/css/intro.css">\n'
+              # 그리기 전에 판단: 생략 기록이 있거나 #견적 같은 해시 링크로 들어오면 인트로를 그리지 않음
+              "<script>try{var q=location.search,h=location.hash;if(!/[?&](intro|resetIntro)=1/.test(q)&&"
+              "(localStorage.getItem('master1.intro.skip.v1')==='1'||(h&&h!=='#m1i')))document.documentElement.classList.add('m1i-off')}catch(e){}</script>\n")
+
+
+def intro_gate():
+    pause = '<svg viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>'
+    vids = [("field-1.mp4", "poster-1.webp", "소방 · 설비 · 통신", "소방 / 기계설비 / 정보통신설비 점검", "소방, 기계설비, 정보통신설비 점검 현장 영상"),
+            ("field-2.mp4", "poster-2.webp", "안전 · 위생", "승강기 / 저수조 청소 / 소독", "승강기, 저수조, 소독 현장 영상")]
+    vc = "".join(f'<div class="vcard" style="background-image:url(assets/img/intro/{p})"><video muted loop playsinline preload="none" poster="assets/img/intro/{p}" '
+                 f'data-src="assets/img/intro/{v}" aria-label="{e(al)}"></video><div class="vcopy"><small>{e(sm)}</small><b>{e(b_)}</b></div>'
+                 f'<button class="play" type="button" aria-label="영상 {i + 1} 재생">{pause}</button></div>'
+                 for i, (v, p, sm, b_, al) in enumerate(vids))
+    sv = "".join(f'<a class="svc{" feat" if ft else ""}" href="{h}" data-enter><svg viewBox="0 0 32 32" aria-hidden="true">{ic}</svg><div><strong>{e(n)}</strong><small>{e(d)}</small></div></a>'
+                 for n, d, h, ic, ft in INTRO_SVCS)
+    return f"""
+<!-- 0. 홈페이지 인트로 (첨부 master1_intro_1.html) — 입장하면 닫히고 아래 홈페이지가 열림 -->
+<div class="m1i" id="m1i" role="region" aria-label="건물관리 달인명인 인트로">
+<header class="top"><div class="sh"><a class="brand" href="#top" data-enter aria-label="건물관리 달인명인 홈페이지로 입장"><img src="assets/img/intro/logo.webp" width="500" height="200" alt="건물관리 달인명인 Master1.kr" fetchpriority="high"></a><a href="#top" data-enter class="skip">인트로 건너뛰기 <span aria-hidden="true">→</span></a></div></header>
+<section class="hero"><img class="hero-photo" src="assets/img/intro/hero.webp" width="640" height="640" alt="" fetchpriority="high"><div class="sh"><div class="eyebrow">시설물 관리 필수 사항</div><p class="h1" role="heading" aria-level="1"><small>건물관리 달인 · 명인</small><span>7대 점검 드림팀</span></p><p class="lead"><strong>건물은 하나, 전문가는 일곱.</strong><br>전문점검부터 무인 건물관리까지, 한곳에서.</p></div><div class="hero-badge" aria-hidden="true">BUILDING MANAGEMENT SPECIALISTS</div></section>
+<div class="sh body">
+<section aria-labelledby="m1i-video"><div class="stop"><h2 id="m1i-video">시설관리 현장</h2><span>무음 자동 반복 재생</span></div><div class="videos">{vc}</div></section>
+<section aria-labelledby="m1i-svc"><div class="stop"><h2 id="m1i-svc">7대 전문 분야 &amp; 무인관리</h2><span>건물관리 통합 서비스</span></div><div class="svcs">{sv}</div></section>
+<div class="enter-wrap"><div class="enter-copy"><b>건물관리의 명인들이 모였습니다.</b><span>달인명인에서 전문 서비스를 만나보세요.</span></div><div class="actions"><label class="remember"><input type="checkbox" id="m1i-remember" checked> 다음 방문부터 인트로 생략</label><a href="#top" class="enter" data-enter>홈페이지 입장 <span aria-hidden="true">→</span></a></div></div>
+</div>
+<p class="foot">© 건물관리 달인명인 · master1.kr</p>
+</div>
+"""
+
+
 def page_index():
     doors = "".join(door(c, i) for i, c in enumerate(x for x in CATEGORIES if x["slug"] in DOOR_SLUGS))
     faq = "".join(f'<details{" open" if i == 0 else ""}><summary>{e(q)}</summary><div class="ans">{e(a)}</div></details>'
@@ -854,6 +904,8 @@ def page_index():
 
     body = head("건물관리 달인명인 | 소방점검 + 소방공사 + 화재·누수보험 한번에",
                 "비상방송, 소방점검, 종합건물관리부터 보험까지. 전문가 배치로 가격 비교와 견적 신청을 한 곳에서 투명하고 편리하게 해결하는 건물관리 달인명인.")
+    body = body.replace("</head>", INTRO_HEAD + "</head>", 1)
+    body += intro_gate()
     body += header()
     body += f"""
 <!-- 1. 방화문 인트로: 스크롤하면 문이 열립니다 -->
@@ -1010,6 +1062,7 @@ def page_index():
 </section>
 """
     body += band() + footer()
+    body = body.replace("</body>", '<script src="assets/js/intro.js" defer></script>\n</body>', 1)
     return body
 
 
