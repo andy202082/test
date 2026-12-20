@@ -4,7 +4,7 @@
 출처
 - 소방점검: 우리 사이트 소방안전 > 소방점검·셀프점검 + old.master1.kr service_view.php?code=fireinspection,
             inspection_view.php?code=PRECISION
-- 정보통신설비 성능점검: 우리 사이트 6대점검 > 정보통신설비 성능점검 + old.master1.kr service_view.php?code=communication
+- 정보통신설비 성능점검: 우리 사이트 7대점검 > 정보통신설비 성능점검 + old.master1.kr service_view.php?code=communication
             + 04b.kr/service-telecom.html (타사 이름·전화번호는 넣지 않음)
 
 문자열 안의 <br>, <em>, <b> 는 그대로 HTML 로 출력됩니다 (직접 작성한 내용만 넣을 것).
@@ -428,7 +428,7 @@ LANDINGS = {
             "quote": "“초고속 인터넷, CCTV, 방송 설비는 건물의 신경망입니다. <b>네트워크가 멈추면 건물의 모든 기능이 멈춥니다.</b>”",
             "cite": "— 달인명인 정보통신팀",
             "expert": "kks",
-            "links": [("broadcast", "비상방송·음향 수리 보기"), ("inspection#ict", "6대 법정점검에서 보기")],
+            "links": [("broadcast", "비상방송·음향 수리 보기"), ("inspection#ict", "7대 법정점검에서 보기")],
         },
         "process": {
             "title": "대상 확인부터 기록까지,<br>이 순서로 진행합니다.",
