@@ -23,9 +23,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/css/intro.css">
+<script>try{var q=location.search,h=location.hash;if(!/[?&](intro|resetIntro)=1/.test(q)&&(localStorage.getItem('master1.intro.skip.v1')==='1'||(h&&h!=='#m1i')))document.documentElement.classList.add('m1i-off')}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
+
+<!-- 0. 홈페이지 인트로 (첨부 master1_intro_1.html) — 입장하면 닫히고 아래 홈페이지가 열림 -->
+<div class="m1i" id="m1i" role="region" aria-label="건물관리 달인명인 인트로">
+<header class="top"><div class="sh"><a class="brand" href="#top" data-enter aria-label="건물관리 달인명인 홈페이지로 입장"><img src="assets/img/intro/logo.webp" width="500" height="200" alt="건물관리 달인명인 Master1.kr" fetchpriority="high"></a><a href="#top" data-enter class="skip">인트로 건너뛰기 <span aria-hidden="true">→</span></a></div></header>
+<section class="hero"><img class="hero-photo" src="assets/img/intro/hero.webp" width="640" height="640" alt="" fetchpriority="high"><div class="sh"><div class="eyebrow">시설물 관리 필수 사항</div><p class="h1" role="heading" aria-level="1"><small>건물관리 달인 · 명인</small><span>7대 점검 드림팀</span></p><p class="lead"><strong>건물은 하나, 전문가는 일곱.</strong><br>전문점검부터 무인 건물관리까지, 한곳에서.</p></div><div class="hero-badge" aria-hidden="true">BUILDING MANAGEMENT SPECIALISTS</div></section>
+<div class="sh body">
+<section aria-labelledby="m1i-video"><div class="stop"><h2 id="m1i-video">시설관리 현장</h2><span>무음 자동 반복 재생</span></div><div class="videos"><div class="vcard" style="background-image:url(assets/img/intro/poster-1.webp)"><video muted loop playsinline preload="none" poster="assets/img/intro/poster-1.webp" data-src="assets/img/intro/field-1.mp4" aria-label="소방, 기계설비, 정보통신설비 점검 현장 영상"></video><div class="vcopy"><small>소방 · 설비 · 통신</small><b>소방 / 기계설비 / 정보통신설비 점검</b></div><button class="play" type="button" aria-label="영상 1 재생"><svg viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button></div><div class="vcard" style="background-image:url(assets/img/intro/poster-2.webp)"><video muted loop playsinline preload="none" poster="assets/img/intro/poster-2.webp" data-src="assets/img/intro/field-2.mp4" aria-label="승강기, 저수조, 소독 현장 영상"></video><div class="vcopy"><small>안전 · 위생</small><b>승강기 / 저수조 청소 / 소독</b></div><button class="play" type="button" aria-label="영상 2 재생"><svg viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button></div></div></section>
+<section aria-labelledby="m1i-svc"><div class="stop"><h2 id="m1i-svc">7대 전문 분야 &amp; 무인관리</h2><span>건물관리 통합 서비스</span></div><div class="svcs"><a class="svc" href="fire-inspection" data-enter><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c3 6 7 8 7 13 2-1 3-3 3-4 5 9 1 17-10 17S3 21 7 13c1 3 3 4 4 4-1-7 3-12 5-14Z"/><path d="M16 19c-5 4-5 9 0 10 5-1 5-6 0-10Z"/></svg><div><strong>소방시설점검</strong><small>소방안전 관리</small></div></a><a class="svc" href="inspection#mechanical" data-enter><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7"/><path d="m13 3 6 0 1 4 4 2 4-1 3 5-3 3 0 4 3 3-3 5-4-1-4 2-1 3h-6l-1-3-4-2-4 1-3-5 3-3v-4l-3-3 3-5 4 1 4-2Z" transform="translate(1 -1) scale(.95)"/></svg><div><strong>기계설비성능점검</strong><small>기계설비 성능 관리</small></div></a><a class="svc" href="ict" data-enter><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="11" height="9" rx="2"/><rect x="18" y="20" width="11" height="9" rx="2"/><rect x="3" y="20" width="11" height="9" rx="2"/><path d="M8.5 12v8m0-4h15v4m-5-13h11m-7-4h7m-3 8h3"/></svg><div><strong>정보통신설비점검</strong><small>통신시설 유지관리</small></div></a><a class="svc" href="inspection#elevator" data-enter><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="2" width="26" height="28" rx="2"/><path d="M16 12v18M8 30V12h16v18M10 8l3-3 3 3m1-3 3 3 3-3"/></svg><div><strong>승강기점검</strong><small>승강기 안전관리</small></div></a><a class="svc" href="inspection#electric" data-enter><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 2 5 18h10l-1 12 13-17H17Z"/></svg><div><strong>전기점검</strong><small>전기설비 안전관리</small></div></a><a class="svc" href="inspection#tank" data-enter><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3S6 14 6 20a10 10 0 0 0 20 0c0-6-10-17-10-17Z"/><path d="M11 21c0 3 2 5 5 5"/></svg><div><strong>저수조 청소</strong><small>수질 및 위생관리</small></div></a><a class="svc" href="inspection#disinfection" data-enter><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 4 8v8c0 7 6 11 12 14 6-3 12-7 12-14V8Z"/><path d="m10 16 4 4 8-9"/></svg><div><strong>소독 · 방역</strong><small>건물 환경 위생관리</small></div></a><a class="svc feat" href="building#unmanned" data-enter><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 29h24M6 29V7l14-4v26m0-15h7v15M10 10h2m3 0h2m-7 6h2m3 0h2m-7 6h2m3 0h2M24 20h1"/></svg><div><strong>무인 건물관리사무소</strong><small>스마트 건물관리</small></div></a></div></section>
+<div class="enter-wrap"><div class="enter-copy"><b>건물관리의 명인들이 모였습니다.</b><span>달인명인에서 전문 서비스를 만나보세요.</span></div><div class="actions"><label class="remember"><input type="checkbox" id="m1i-remember"> 다음 방문부터 인트로 생략</label><a href="#top" class="enter" data-enter>홈페이지 입장 <span aria-hidden="true">→</span></a></div></div>
+</div>
+<p class="foot">© 건물관리 달인명인 · master1.kr</p>
+</div>
 
 <header class="hd">
   <div class="wrap hd-in">
@@ -93,10 +107,10 @@
               <span class="m-no">04 · BUILDING CARE</span>
               <strong>건물관리</strong>
               <span class="m-q">관리비는 줄이고, 사고는 막을 수 없을까요?</span>
-              <span class="m-av"><span class="av-stack"><span class="av"><img src="assets/img/experts/thumb-lee-hyun.jpg" alt="이현 명인" loading="lazy" decoding="async" width="80" height="80"></span><span class="av"><img src="assets/img/experts/thumb-kim-myungsu.jpg" alt="김명수 달인" loading="lazy" decoding="async" width="80" height="80"></span><span class="av"><img src="assets/img/experts/thumb-kang-kyunghoon.jpg" alt="강경훈 명인" loading="lazy" decoding="async" width="80" height="80"></span><span class="av"><img src="assets/img/experts/thumb-kim-woori.jpg" alt="김우리 달인" loading="lazy" decoding="async" width="80" height="80"></span><span class="av"><img src="assets/img/experts/thumb-lee-geunpyo.jpg" alt="이근표 명장" loading="lazy" decoding="async" width="80" height="80"></span></span><span class="av-t">담당 달인 이현 · 김명수 · 강경훈 외 4인</span></span>
+              <span class="m-av"><span class="av-stack"><span class="av"><img src="assets/img/experts/thumb-kim-myungsu.jpg" alt="김명수 달인" loading="lazy" decoding="async" width="80" height="80"></span><span class="av"><img src="assets/img/experts/thumb-kang-kyunghoon.jpg" alt="강경훈 명인" loading="lazy" decoding="async" width="80" height="80"></span><span class="av"><img src="assets/img/experts/thumb-kim-woori.jpg" alt="김우리 달인" loading="lazy" decoding="async" width="80" height="80"></span><span class="av"><img src="assets/img/experts/thumb-lee-geunpyo.jpg" alt="이근표 명장" loading="lazy" decoding="async" width="80" height="80"></span><span class="av"><img src="assets/img/experts/thumb-jung-youngwoo.jpg" alt="정영우 달인" loading="lazy" decoding="async" width="80" height="80"></span></span><span class="av-t">담당 달인 김명수 · 강경훈 · 김우리 외 4인</span></span>
               <span class="m-go">문 열고 들어가기 →</span>
             </a>
-            <ul class="m-list"><li><a href="building#fire-insurance"><b>화재보험(건물)</b><small>화재배상책임 · 재물손해 · 휴업손해</small></a></li><li><a href="building#leak-insurance"><b>누수/급배수보험</b><small>배관 누수 · 아랫집 피해 · 시설소유배상</small></a></li><li class="is-hot"><a href="building#total"><b>종합건물관리<em class="hot">HOT</em></b><small>소방·전기·기계·승강기 통합 관리 (FM)</small></a></li><li><a href="building#unmanned"><b>무인관리사무소</b><small>관리인 없는 건물 원격 관리</small></a></li><li><a href="building#parking"><b>주차장관리</b><small>차단기 · 번호인식 · 주차장 방화셔터 · 바닥 청소</small></a></li><li><a href="building#clean"><b>청소-경비</b><small>정기 청소 · 외벽 · 준공 청소 · 경비</small></a></li><li><a href="building#savings"><b>관리비 절감 제안서</b><small>무료 진단 → 절감 항목 리포트</small></a></li></ul>
+            <ul class="m-list"><li class="is-hot"><a href="building#total"><b>종합건물관리<em class="hot">HOT</em></b><small>소방·전기·기계·승강기·위생·행정 통합 관리 (FM)</small></a></li><li><a href="building#unmanned"><b>관리비·무인관리사무소</b><small>관리비 절감 진단 · 관리인 없는 건물 원격 관리</small></a></li><li><a href="building#parking"><b>주차장관리</b><small>차단기 · 번호인식 · 주차장 방화셔터 · 바닥 청소</small></a></li><li><a href="building#clean"><b>청소·재활용 관리</b><small>정기 청소 · 외벽 · 준공 청소 · 분리수거</small></a></li><li><a href="building#security"><b>경비·순찰</b><small>상주·순회 경비 · 야간 순찰 · CCTV · 출입 관리</small></a></li><li><a href="building#insurance"><b>화재·누수보험</b><small>화재배상책임 · 재물손해 · 급배수 누수 · 시설소유배상</small></a></li><li><a href="building#mediation"><b>이해관계 조정</b><small>대표단·건물주 · 세입자 · 공용부·세대</small></a></li></ul>
           </div>
         </div>
       </li>
@@ -261,7 +275,7 @@
             <span class="r-no">No. 04</span>
             <strong class="r-ttl">건물관리</strong>
             <span class="r-en">BUILDING CARE</span>
-            <ul><li><a href="building#fire-insurance">화재보험(건물)</a></li><li><a href="building#leak-insurance">누수/급배수보험</a></li><li class="is-hot"><a href="building#total">종합건물관리</a></li><li><a href="building#unmanned">무인관리사무소</a></li><li><a href="building#parking">주차장관리</a></li><li><a href="building#clean">청소-경비</a></li><li><a href="building#savings">관리비 절감 제안서</a></li></ul>
+            <ul><li class="is-hot"><a href="building#total">종합건물관리</a></li><li><a href="building#unmanned">관리비·무인관리사무소</a></li><li><a href="building#parking">주차장관리</a></li><li><a href="building#clean">청소·재활용 관리</a></li><li><a href="building#security">경비·순찰</a></li><li><a href="building#insurance">화재·누수보험</a></li><li><a href="building#mediation">이해관계 조정</a></li></ul>
             <a class="r-enter" href="building">들어가기 →</a>
           </div>
           <span class="spill" aria-hidden="true"></span>
@@ -277,8 +291,8 @@
         <p class="d-no">No. 04 <span>BUILDING CARE</span></p>
         <h3>건물관리</h3>
         <p class="d-q">관리비는 줄이고, 사고는 막을 수 없을까요?</p>
-        <p class="d-t">보험부터 종합건물관리, 무인관리, 주차장, 청소·경비, 관리비 절감까지.</p>
-        <span class="d-av"><span class="av-stack"><span class="av"><img src="assets/img/experts/thumb-lee-hyun.jpg" alt="이현 명인" loading="lazy" decoding="async" width="80" height="80"></span><span class="av"><img src="assets/img/experts/thumb-kim-myungsu.jpg" alt="김명수 달인" loading="lazy" decoding="async" width="80" height="80"></span><span class="av"><img src="assets/img/experts/thumb-kang-kyunghoon.jpg" alt="강경훈 명인" loading="lazy" decoding="async" width="80" height="80"></span><span class="av"><img src="assets/img/experts/thumb-kim-woori.jpg" alt="김우리 달인" loading="lazy" decoding="async" width="80" height="80"></span><span class="av"><img src="assets/img/experts/thumb-lee-geunpyo.jpg" alt="이근표 명장" loading="lazy" decoding="async" width="80" height="80"></span></span><span class="av-t">담당 달인 이현 · 김명수 · 강경훈 외 4인</span></span>
+        <p class="d-t">종합건물관리부터 관리비·무인관리, 주차장, 청소·재활용, 경비·순찰, 화재·누수보험, 이해관계 조정까지.</p>
+        <span class="d-av"><span class="av-stack"><span class="av"><img src="assets/img/experts/thumb-kim-myungsu.jpg" alt="김명수 달인" loading="lazy" decoding="async" width="80" height="80"></span><span class="av"><img src="assets/img/experts/thumb-kang-kyunghoon.jpg" alt="강경훈 명인" loading="lazy" decoding="async" width="80" height="80"></span><span class="av"><img src="assets/img/experts/thumb-kim-woori.jpg" alt="김우리 달인" loading="lazy" decoding="async" width="80" height="80"></span><span class="av"><img src="assets/img/experts/thumb-lee-geunpyo.jpg" alt="이근표 명장" loading="lazy" decoding="async" width="80" height="80"></span><span class="av"><img src="assets/img/experts/thumb-jung-youngwoo.jpg" alt="정영우 달인" loading="lazy" decoding="async" width="80" height="80"></span></span><span class="av-t">담당 달인 김명수 · 강경훈 · 김우리 외 4인</span></span>
         <span class="d-go">ENTER</span>
       </a>
     </li></ul>
@@ -343,7 +357,7 @@
           <p class="mc-f">화재·배상책임보험</p>
           <h3>이현 <small>명인</small></h3>
           <p class="mc-q">“점검 없는 보험은 껍데기일 뿐입니다.”</p>
-          <ul class="mc-tags"><li>화재보험(건물)</li><li>누수/급배수보험</li><li>관리비 절감 제안서</li></ul>
+          <ul class="mc-tags"><li>화재·누수보험</li><li>이해관계 조정</li></ul>
         </div></a></article>
       <article class="mcard" data-g="building"><a href="experts#kms">
         <div class="mc-ph"><span class="xph fit"><span class="xph-bg" style="background-image:url(assets/img/experts/kim-myungsu.jpg)" aria-hidden="true"></span><img src="assets/img/experts/kim-myungsu.jpg" alt="김명수 달인 (종합건물관리)" loading="lazy" decoding="async"></span><span class="mc-honor">달인</span><span class="mc-yrs">‘공감관리’</span></div>
@@ -359,7 +373,7 @@
           <p class="mc-f">기계설비 성능점검</p>
           <h3>강경훈 <small>명인</small></h3>
           <p class="mc-q">“기계설비는 과거를 읽고, 현재를 진단하며, 미래를 예측해야 합니다.”</p>
-          <ul class="mc-tags"><li>기계설비성능점검</li><li>종합건물관리</li><li>관리비 절감 제안서</li></ul>
+          <ul class="mc-tags"><li>기계설비성능점검</li><li>종합건물관리</li><li>관리비·무인관리사무소</li></ul>
         </div></a></article>
       <article class="mcard" data-g="legal"><a href="experts#pcs">
         <div class="mc-ph"><span class="xph fit"><span class="xph-bg" style="background-image:url(assets/img/experts/park-cheongsu.jpg)" aria-hidden="true"></span><img src="assets/img/experts/park-cheongsu.jpg" alt="박청수 달인 (저수조·물탱크 청소)" loading="lazy" decoding="async"></span><span class="mc-honor">달인</span><span class="mc-yrs">외길 20년</span></div>
@@ -383,7 +397,7 @@
           <p class="mc-f">에어컨 세척·실내공기</p>
           <h3>정영우 <small>달인</small></h3>
           <p class="mc-q">“에어컨을 닦는 건 곧 사람의 호흡을 닦는 일입니다.”</p>
-          <ul class="mc-tags"><li>공기질 검사</li><li>청소-경비</li></ul>
+          <ul class="mc-tags"><li>공기질 검사</li><li>청소·재활용 관리</li></ul>
         </div></a></article>
       <article class="mcard" data-g="building"><a href="experts#hdh">
         <div class="mc-ph"><span class="xph fit"><span class="xph-bg" style="background-image:url(assets/img/experts/heo-dohyung.jpg)" aria-hidden="true"></span><img src="assets/img/experts/heo-dohyung.jpg" alt="허도형 달인 (철거·정밀 해체)" loading="lazy" decoding="async"></span><span class="mc-honor">달인</span><span class="mc-yrs">철거 20년</span></div>
@@ -391,7 +405,7 @@
           <p class="mc-f">철거·정밀 해체</p>
           <h3>허도형 <small>달인</small></h3>
           <p class="mc-q">“‘맡기길 잘했다’는 결과로 증명합니다.”</p>
-          <ul class="mc-tags"><li>지적사항공사</li><li>청소-경비</li></ul>
+          <ul class="mc-tags"><li>지적사항공사</li><li>청소·재활용 관리</li></ul>
         </div></a></article></div>
     <a class="more-link" href="experts">달인 12인 프로필 전체 보기 →</a>
   </div>
@@ -462,7 +476,7 @@
       <a href="fire-safety#inspection" class="sit"><span class="ic">📅</span><b>점검 시기가<br>다가와요</b><small>작동·종합점검 일정 잡기</small></a>
       <a href="fire-construction#deficiency" class="sit"><span class="ic">📄</span><b>소방서 지적을<br>받았어요</b><small>통보서 사진으로 보수 견적</small></a>
       <a href="fire-construction#shutter" class="sit"><span class="ic">🚗</span><b>방화셔터가<br>내려왔어요</b><small>긴급 출동 · 수동 개방</small></a>
-      <a href="building#savings" class="sit"><span class="ic">💰</span><b>관리비를<br>줄이고 싶어요</b><small>무료 관리비 진단</small></a>
+      <a href="building#unmanned" class="sit"><span class="ic">💰</span><b>관리비를<br>줄이고 싶어요</b><small>무료 관리비 진단</small></a>
       <a href="tel:1555-5048" class="sit urgent"><span class="ic">🚨</span><b>경보가 계속<br>울려요</b><small>긴급 출동 1555-5048</small></a>
     </div>
   </div>
@@ -522,7 +536,7 @@
     </div>
     <div class="ft-bottom">
       <span>© 2026 건물관리 달인명인 · 주식회사 점검24. All rights reserved.</span>
-      <span class="ft-links"><a href="https://old.master1.kr/notice.php" rel="noopener">공지사항</a><a href="https://old.master1.kr/partners.php" rel="noopener">파트너 등록</a><a href="https://old.master1.kr/privacy.php" rel="noopener">개인정보 처리방침</a><a href="https://blog.naver.com/ii211" rel="noopener">블로그</a></span>
+      <span class="ft-links"><a href="https://old.master1.kr/notice.php" rel="noopener">공지사항</a><a href="https://old.master1.kr/partners.php" rel="noopener">파트너 등록</a><a href="https://old.master1.kr/privacy.php" rel="noopener">개인정보 처리방침</a><a href="https://blog.naver.com/ii211" rel="noopener">블로그</a><a href="./?intro=1">인트로 다시 보기</a></span>
     </div>
   </div>
 </footer>
@@ -532,5 +546,6 @@
   <a class="m3" href="./#quote">무료 견적</a>
 </nav>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/intro.js" defer></script>
 </body>
 </html>
