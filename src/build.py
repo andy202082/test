@@ -193,7 +193,7 @@ def footer():
     </div>
     <div class="ft-bottom">
       <span>© 2026 건물관리 달인명인 · {e(SITE['company'])}. All rights reserved.</span>
-      <span class="ft-links"><a href="{SITE['old_site']}/notice.php" rel="noopener">공지사항</a><a href="{SITE['old_site']}/partners.php" rel="noopener">파트너 등록</a><a href="{SITE['old_site']}/privacy.php" rel="noopener">개인정보 처리방침</a><a href="{SITE['blog']}" rel="noopener">블로그</a></span>
+      <span class="ft-links"><a href="{SITE['old_site']}/notice.php" rel="noopener">공지사항</a><a href="{SITE['old_site']}/partners.php" rel="noopener">파트너 등록</a><a href="{SITE['old_site']}/privacy.php" rel="noopener">개인정보 처리방침</a><a href="{SITE['blog']}" rel="noopener">블로그</a><a href="index.html?intro=1">인트로 다시 보기</a></span>
     </div>
   </div>
 </footer>
@@ -427,6 +427,7 @@ def extinguisher_landing(L):
 
 def section(c, s, idx):
     out = [f'<section class="sub-sec{" alt" if idx % 2 else ""}" id="{s["id"]}"><div class="wrap">']
+    out += [f'<span class="anchor" id="{a}"></span>' for a in s.get("alias", [])]  # 예전 주소(#savings 등) 유지
     out.append(f'<p class="s-no">{c["no"]}-{idx + 1:02d}</p><h2 class="s-tt">{e(s.get("page_title", s["name"]))}{hot(s)}</h2>')
     if s.get("badge"):
         out.append(f'<p class="s-badge">🎁 {e(s["badge"])}</p>')
@@ -445,6 +446,10 @@ def section(c, s, idx):
         out.append(f'<figure class="poster"><picture><source srcset="assets/img/{"ext/" + P["img"]}.webp" type="image/webp">'
                    f'<img src="assets/img/ext/{P["img"]}.jpg" width="{W}" height="{H}" alt="{e(P["text"][0])}" loading="lazy" decoding="async"></picture>'
                    f'{cta}<figcaption class="sr-only">{txt}</figcaption></figure>')
+    if s.get("figure"):
+        big, small, W, H, alt = s["figure"]
+        out.append(f'<figure class="s-fig"><img src="assets/img/{big}" srcset="assets/img/{small} 960w, assets/img/{big} {W}w" '
+                   f'sizes="(max-width: 1100px) 100vw, 1100px" width="{W}" height="{H}" alt="{e(alt)}" loading="lazy" decoding="async"></figure>')
     if s.get("intro"):
         out.append(f'<p class="s-intro">{e(s["intro"])}</p>')
     if s.get("photos"):
@@ -564,9 +569,49 @@ def page_category(c):
     body = head(title, c["desc"], c["slug"] + ".html") + header(c["slug"]) + page_hero(c)
     if c.get("overview"):
         body += overview(c)
+    if c.get("hub"):
+        body += building_hub(c)
     body += "\n".join(section(c, s, i) for i, s in enumerate(c["sections"]))
     body += other_doors(c["slug"]) + band() + footer()
     return body
+
+
+# 건물관리 허브: 가운데 종합건물관리 + 둘레 6개 메뉴 (첨부 인포그래픽 구성을 새 메뉴 체계로 재구성)
+HUB_STYLE = {  # id: (색, 아이콘)
+    "unmanned": ("gold", '<circle cx="16" cy="16" r="12"/><path d="M9 11l3 11 4-9 4 9 3-11M8 15h16M8 18h16"/>'),
+    "parking": ("blue", '<rect x="5" y="4" width="22" height="24" rx="4"/><path d="M12 22V10h5a4 4 0 0 1 0 8h-5"/>'),
+    "clean": ("teal", '<path d="M20 3 13 17M8 17h12l3 11H5zM10 22v6M14 22v6M18 22v6"/><path d="m26 6 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>'),
+    "security": ("navy", '<path d="M16 3 5 7v8c0 7 5 11 11 14 6-3 11-7 11-14V7z"/><circle cx="16" cy="13" r="3"/><path d="M11 21c1-3 3-4 5-4s4 1 5 4"/>'),
+    "insurance": ("red", '<path d="M16 3 5 7v8c0 7 5 11 11 14 6-3 11-7 11-14V7z"/><path d="M13 20c-2-2-1-5 2-8 0 2 1 3 2 3 1-1 1-2 1-3 2 2 3 4 2 6-1 3-6 4-7 2z"/>'),
+    "mediation": ("purple", '<path d="M3 15l6-6 5 4 4-3 6 5"/><path d="M3 15l7 7c1 1 2 1 3 0l1-1 1 1c1 1 2 1 3 0l6-6M9 9l-6 6M24 15l5-5"/>'),
+}
+
+
+def building_hub(c):
+    secs = {s["id"]: s for s in c["sections"]}
+    total = secs["total"]
+    cards = "".join(
+        f'<a class="bh-card bh-{HUB_STYLE[s["id"]][0]} bh-p{i}" href="#{s["id"]}">'
+        f'<span class="bh-no">{i + 2:02d}</span><svg class="bh-ic" viewBox="0 0 32 32" aria-hidden="true">{HUB_STYLE[s["id"]][1]}</svg>'
+        f'<b>{e(s["name"])}</b><small>{e(s["summary"])}</small></a>'
+        for i, s in enumerate(x for x in c["sections"] if x["id"] != "total"))
+    return f"""
+<section class="bhub" id="hub" aria-label="건물관리 한눈에 보기"><div class="wrap">
+  <p class="bh-k">BUILDING CARE · 한눈에 보기</p>
+  <h2 class="bh-tt">건물 하나, <em>달인 한 팀</em>이 다 챙깁니다</h2>
+  <div class="bh-grid">
+    <a class="bh-core" href="#total"><span class="bh-no">01</span>
+      <svg class="bh-bld" viewBox="0 0 64 48" aria-hidden="true"><path d="M8 44V18l12-6v32M20 44V8l16-6v42M36 44V14l14 5v25M4 44h56"/><path d="M24 12h8M24 18h8M24 24h8M24 30h8M40 22h6M40 28h6M40 34h6M12 24h4M12 30h4M12 36h4"/></svg>
+      <b>{e(total["name"])}</b><small>소방·전기·기계·승강기·위생·행정</small><span class="bh-fee">₩ 관리비 관리</span></a>
+    {cards}
+  </div>
+  <div class="bh-pills">
+    <a href="fire-safety.html"><span aria-hidden="true">🧯</span>소방안전 관리</a>
+    <a href="inspection.html"><span aria-hidden="true">📋</span>7대 법정점검</a>
+    <a href="inspection.html#mechanical"><span aria-hidden="true">🔧</span>기계설비·배관</a>
+    <a href="#unmanned"><span aria-hidden="true">🎧</span>민원 대응</a>
+  </div>
+</div></section>"""
 
 
 def promises3(cls="q-prom"):
@@ -857,8 +902,8 @@ INTRO_HEAD = ('<link rel="stylesheet" href="assets/css/intro.css">\n'
               # 생략 기록이 있거나 #견적 같은 해시 링크로 들어오면 인트로를 그리지 않음
               "<script>try{var q=location.search,h=location.hash;if(!/[?&](intro|resetIntro)=1/.test(q)&&"
               "(localStorage.getItem('master1.intro.skip.v1')==='1'||(h&&h!=='#m1i')))document.documentElement.classList.add('m1i-off')}catch(e){}</script>\n")
-# 당분간 인트로 끔 → 첫 화면은 메인 페이지. 다시 켤 때 True 로 바꾸고 빌드
-INTRO_ON = False
+# 인트로 사용 여부 (False 면 첫 화면이 바로 메인 페이지)
+INTRO_ON = True
 
 
 def intro_gate():
@@ -1032,7 +1077,7 @@ def page_index():
       <a href="fire-safety.html#inspection" class="sit"><span class="ic">📅</span><b>점검 시기가<br>다가와요</b><small>작동·종합점검 일정 잡기</small></a>
       <a href="fire-construction.html#deficiency" class="sit"><span class="ic">📄</span><b>소방서 지적을<br>받았어요</b><small>통보서 사진으로 보수 견적</small></a>
       <a href="fire-construction.html#shutter" class="sit"><span class="ic">🚗</span><b>방화셔터가<br>내려왔어요</b><small>긴급 출동 · 수동 개방</small></a>
-      <a href="building.html#savings" class="sit"><span class="ic">💰</span><b>관리비를<br>줄이고 싶어요</b><small>무료 관리비 진단</small></a>
+      <a href="building.html#unmanned" class="sit"><span class="ic">💰</span><b>관리비를<br>줄이고 싶어요</b><small>무료 관리비 진단</small></a>
       <a href="tel:{SITE['tel']}" class="sit urgent"><span class="ic">🚨</span><b>경보가 계속<br>울려요</b><small>긴급 출동 {SITE['tel']}</small></a>
     </div>
   </div>
